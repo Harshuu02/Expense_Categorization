@@ -1,0 +1,112 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Categorization</title>
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+        }
+        .container {
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 6px 32px 0 rgba(80,100,120,0.18);
+            padding: 2.5rem 2rem 2rem 2rem;
+            max-width: 370px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h2 {
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        input[type="text"] {
+            padding: 0.8rem 1rem;
+            border: 1px solid #bfc9d1;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.2s;
+        }
+        input[type="text"]:focus {
+            border: 1.5px solid #6a89cc;
+        }
+        button {
+            padding: 0.8rem 1rem;
+            background: linear-gradient(90deg, #6a89cc 0%, #b8e994 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 8px 0 rgba(80,100,120,0.10);
+        }
+        button:hover {
+            background: linear-gradient(90deg, #4a69bd 0%, #78e08f 100%);
+        }
+        .result {
+            margin-top: 1.7rem;
+            background: #f4f9fb;
+            border-left: 6px solid #6a89cc;
+            border-radius: 8px;
+            padding: 1rem 1.2rem;
+            font-size: 1.12rem;
+            color: #222;
+            min-width: 80%;
+            text-align: center;
+            font-weight: 500;
+            word-break: break-word;
+            box-shadow: 0 2px 8px 0 rgba(80,100,120,0.05);
+        }
+        @media (max-width: 500px) {
+            .container {
+                padding: 1.2rem 0.5rem 1.2rem 0.5rem;
+                max-width: 96vw;
+            }
+            .result {
+                font-size: 1rem;
+                padding: 0.7rem 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Expense Categorization</h2>
+        <form method="post" autocomplete="off">
+            <input type="text" name="description" placeholder="Enter expense description..." required>
+            <button type="submit">Predict Category</button>
+        </form>
+        <!-- Display result if present -->
+        {% if category %}
+        <div class="result">
+            <span>Predicted Category:</span><br>
+            <strong>{{ category }}</strong>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
